@@ -64,11 +64,11 @@
     --bg-card-hover: rgba(255, 255, 255, 0.95);
     --bg-glass: rgba(255, 255, 255, 0.75);
     --border-subtle: rgba(0, 0, 0, 0.08);
-    --border-glow: rgba(59, 130, 246, 0.3);
+    --border-glow: rgba(218, 229, 248, 0.3);
     --border-accent: rgba(99, 102, 241, 0.3);
 
     --text-primary: #0f172a;
-    --text-secondary: #475569;
+    --text-secondary: #1c2127;
     --text-muted: #94a3b8;
     --text-highlight: #0284c7;
 
@@ -80,7 +80,9 @@
 /* --------------------------------------------------------------------------
    2. Reset & Global Base
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -114,7 +116,9 @@ ul {
     list-style: none;
 }
 
-button, input, textarea {
+button,
+input,
+textarea {
     font-family: inherit;
     border: none;
     outline: none;
@@ -139,7 +143,7 @@ button, input, textarea {
     position: absolute;
     width: 100%;
     height: 100%;
-    background-image: 
+    background-image:
         linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
         linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
     background-size: 40px 40px;
@@ -182,9 +186,17 @@ button, input, textarea {
 }
 
 @keyframes orbFloat {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(40px, -30px) scale(1.1); }
-    100% { transform: translate(-30px, 40px) scale(0.95); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(40px, -30px) scale(1.1);
+    }
+
+    100% {
+        transform: translate(-30px, 40px) scale(0.95);
+    }
 }
 
 .cursor-spotlight {
@@ -256,8 +268,17 @@ button, input, textarea {
 }
 
 @keyframes livePulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(1.3); }
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.3);
+    }
 }
 
 .brand-code {
@@ -352,11 +373,21 @@ button, input, textarea {
     transform: rotate(20deg);
 }
 
-.sun-icon { display: none; }
-.moon-icon { display: block; }
+.sun-icon {
+    display: none;
+}
 
-[data-theme="light"] .sun-icon { display: block; }
-[data-theme="light"] .moon-icon { display: none; }
+.moon-icon {
+    display: block;
+}
+
+[data-theme="light"] .sun-icon {
+    display: block;
+}
+
+[data-theme="light"] .moon-icon {
+    display: none;
+}
 
 .mobile-menu-btn {
     display: none;
@@ -428,7 +459,8 @@ button, input, textarea {
 .portfolio-main {
     position: relative;
     z-index: 10;
-    padding-left: 8.5rem; /* Space for the left floating nav */
+    padding-left: 8.5rem;
+    /* Space for the left floating nav */
     padding-right: 2rem;
     padding-top: 5.5rem;
 }
@@ -563,8 +595,15 @@ button, input, textarea {
 }
 
 @keyframes blinkCaret {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
 }
 
 .hero-subtitle {
@@ -701,7 +740,8 @@ button, input, textarea {
     background: radial-gradient(circle at center, rgba(0, 242, 254, 0.12), transparent 75%);
     border: 1px solid var(--border-subtle);
     overflow: hidden;
-    margin-bottom: -40px; /* Overlap nicely with avatar card */
+    margin-bottom: -40px;
+    /* Overlap nicely with avatar card */
     z-index: 1;
     cursor: grab;
 }
@@ -778,8 +818,13 @@ button, input, textarea {
 }
 
 @keyframes rotateHUD {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .avatar-image-frame {
@@ -1213,7 +1258,8 @@ button, input, textarea {
    -------------------------------------------------------------------------- */
 .projects-pinned-section {
     position: relative;
-    height: 350vh; /* Provides vertical scroll distance to drive horizontal movement */
+    height: 350vh;
+    /* Provides vertical scroll distance to drive horizontal movement */
     padding: 0;
 }
 
@@ -1509,14 +1555,17 @@ button, input, textarea {
     .tech-tree-row {
         gap: 0.6rem;
     }
+
     .tech-card {
         width: 60px;
         height: 62px;
         border-radius: 12px;
     }
+
     .tech-card i {
         font-size: 1.35rem;
     }
+
     .tech-card span {
         font-size: 0.6rem;
         max-width: 54px;
@@ -1528,24 +1577,29 @@ button, input, textarea {
         flex-wrap: wrap;
         gap: 0.5rem;
     }
+
     .tech-card {
         width: 54px;
         height: 56px;
     }
+
     .projects-pinned-section {
         height: auto;
     }
+
     .projects-sticky-viewport {
         position: relative;
         height: auto;
         padding: 3rem 0;
     }
+
     .my-work-horizontal-track {
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         padding-bottom: 1.5rem;
         padding-right: 2rem;
     }
+
     .work-card-h {
         scroll-snap-align: center;
         flex: 0 0 320px;
@@ -1553,6 +1607,7 @@ button, input, textarea {
         min-width: 320px;
         height: 460px;
     }
+
     .work-card-divider {
         display: none;
     }
@@ -1807,8 +1862,14 @@ button, input, textarea {
     font-size: 0.8rem;
 }
 
-.ach-org { color: var(--accent-yellow); font-weight: 600; }
-.ach-date { color: var(--text-muted); }
+.ach-org {
+    color: var(--accent-yellow);
+    font-weight: 600;
+}
+
+.ach-date {
+    color: var(--text-muted);
+}
 
 .ach-title {
     font-size: 1.15rem;
@@ -2067,11 +2128,26 @@ button, input, textarea {
     transform: scale(1.4);
 }
 
-.lvl-0 { background: rgba(255, 255, 255, 0.04); }
-.lvl-1 { background: rgba(0, 242, 254, 0.25); }
-.lvl-2 { background: rgba(0, 242, 254, 0.5); }
-.lvl-3 { background: rgba(0, 242, 254, 0.75); }
-.lvl-4 { background: #00f2fe; box-shadow: 0 0 6px rgba(0, 242, 254, 0.6); }
+.lvl-0 {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.lvl-1 {
+    background: rgba(0, 242, 254, 0.25);
+}
+
+.lvl-2 {
+    background: rgba(0, 242, 254, 0.5);
+}
+
+.lvl-3 {
+    background: rgba(0, 242, 254, 0.75);
+}
+
+.lvl-4 {
+    background: #00f2fe;
+    box-shadow: 0 0 6px rgba(0, 242, 254, 0.6);
+}
 
 .heatmap-legend {
     display: flex;
@@ -2240,9 +2316,17 @@ button, input, textarea {
     margin-bottom: 0.25rem;
 }
 
-.lc-easy .lc-diff-name { color: #00b8a3; }
-.lc-medium .lc-diff-name { color: #ffc01e; }
-.lc-hard .lc-diff-name { color: #ff375f; }
+.lc-easy .lc-diff-name {
+    color: #00b8a3;
+}
+
+.lc-medium .lc-diff-name {
+    color: #ffc01e;
+}
+
+.lc-hard .lc-diff-name {
+    color: #ff375f;
+}
 
 .lc-count {
     font-family: var(--font-mono);
@@ -2262,9 +2346,17 @@ button, input, textarea {
     border-radius: 10px;
 }
 
-.lc-progress-fill.easy { background: #00b8a3; }
-.lc-progress-fill.medium { background: #ffc01e; }
-.lc-progress-fill.hard { background: #ff375f; }
+.lc-progress-fill.easy {
+    background: #00b8a3;
+}
+
+.lc-progress-fill.medium {
+    background: #ffc01e;
+}
+
+.lc-progress-fill.hard {
+    background: #ff375f;
+}
 
 .leetcode-meta-stats {
     display: grid;
@@ -3077,9 +3169,11 @@ textarea.form-control {
     .floating-left-nav {
         left: 1rem;
     }
+
     .portfolio-main {
         padding-left: 6.5rem;
     }
+
     .hero-layout {
         gap: 2rem;
     }
@@ -3087,52 +3181,77 @@ textarea.form-control {
 
 @media (max-width: 992px) {
     .floating-left-nav {
-        display: none; /* In tablet and mobile, use mobile drawer */
+        display: none;
+        /* In tablet and mobile, use mobile drawer */
     }
+
     .portfolio-main {
         padding-left: 1.5rem;
         padding-right: 1.5rem;
     }
+
     .mobile-menu-btn {
         display: block;
     }
+
     .social-links-header {
         display: none;
     }
+
     .hero-layout {
         grid-template-columns: 1fr;
         text-align: center;
     }
+
     .hero-bio {
         margin-left: auto;
         margin-right: auto;
     }
-    .hero-tags-cloud, .hero-cta-group {
+
+    .hero-tags-cloud,
+    .hero-cta-group {
         justify-content: center;
     }
+
     .hero-metrics-bar {
         grid-template-columns: repeat(2, 1fr);
     }
+
     .career-row {
         grid-template-columns: 1fr;
         gap: 0.5rem;
         padding-left: 2rem;
     }
-    .career-role-col { text-align: left; padding-right: 0; }
-    .career-year-col { padding-left: 0; }
-    .career-timeline-line { left: 0; }
+
+    .career-role-col {
+        text-align: left;
+        padding-right: 0;
+    }
+
+    .career-year-col {
+        padding-left: 0;
+    }
+
+    .career-timeline-line {
+        left: 0;
+    }
+
     .my-work-grid {
         grid-template-columns: 1fr;
     }
+
     .leetcode-layout-grid {
         grid-template-columns: 1fr;
     }
+
     .resume-hub-card {
         grid-template-columns: 1fr;
     }
+
     .contact-layout {
         grid-template-columns: 1fr;
     }
+
     .github-stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -3142,37 +3261,49 @@ textarea.form-control {
     .section-title {
         font-size: 2rem;
     }
-    .career-title, .my-work-title, .tech-stack-title {
+
+    .career-title,
+    .my-work-title,
+    .tech-stack-title {
         font-size: 2.25rem;
     }
+
     .hero-name {
         font-size: 2.75rem;
     }
+
     .hero-metrics-bar {
         grid-template-columns: 1fr;
     }
+
     .leetcode-stats-overview {
         grid-template-columns: 1fr;
         text-align: center;
         justify-items: center;
     }
+
     .tech-card {
         width: 80px;
         height: 80px;
     }
+
     .tech-card i {
         font-size: 1.75rem;
     }
+
     .form-row {
         grid-template-columns: 1fr;
     }
+
     .github-stats-grid {
         grid-template-columns: 1fr;
     }
+
     .footer-top {
         flex-direction: column;
         align-items: flex-start;
     }
+
     .footer-nav {
         flex-wrap: wrap;
         gap: 1rem;
@@ -3378,13 +3509,16 @@ textarea.form-control {
 .modal-body.modal-resume-body::-webkit-scrollbar {
     width: 8px;
 }
+
 .modal-body.modal-resume-body::-webkit-scrollbar-track {
     background: rgba(255, 255, 255, 0.03);
 }
+
 .modal-body.modal-resume-body::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.2);
     border-radius: 4px;
 }
+
 .modal-body.modal-resume-body::-webkit-scrollbar-thumb:hover {
     background: rgba(0, 242, 254, 0.5);
 }
@@ -3729,10 +3863,12 @@ textarea.form-control {
     body * {
         visibility: hidden !important;
     }
+
     #printableResumeSheet,
     #printableResumeSheet * {
         visibility: visible !important;
     }
+
     #printableResumeSheet {
         position: absolute !important;
         left: 0 !important;
@@ -3753,36 +3889,43 @@ textarea.form-control {
         max-height: 96vh;
         border-radius: 14px;
     }
+
     .modal-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.75rem;
         padding: 0.85rem 1rem;
     }
+
     .modal-header-actions {
         width: 100%;
         justify-content: space-between;
     }
+
     .designed-resume-sheet {
         padding: 24px 20px;
     }
+
     .doc-candidate-name {
         font-size: 22px;
     }
+
     .doc-candidate-role {
         font-size: 14px;
     }
+
     .modal-footer {
         flex-direction: column;
         align-items: stretch;
     }
+
     .modal-footer-right {
         flex-direction: column;
         width: 100%;
     }
+
     .modal-footer-right .btn {
         width: 100%;
         justify-content: center;
     }
 }
-
