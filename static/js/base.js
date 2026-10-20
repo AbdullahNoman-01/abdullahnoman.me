@@ -714,14 +714,27 @@ function initHorizontalProjectsScroll() {
     const track = document.getElementById('myWorkTrack');
     const progressLine = document.getElementById('projectsProgressLine');
     const counterBadge = document.getElementById('currentProjectNumber');
+    const totalCountBadge = document.getElementById('totalProjectCount');
     if (!section || !track) return;
 
     function handleScroll() {
+        const cards = track.querySelectorAll('.work-card-h');
+        const totalCards = cards.length || 1;
+
+        if (totalCountBadge) {
+            totalCountBadge.textContent = totalCards < 10 ? `0${totalCards}` : `${totalCards}`;
+        }
+
         // Only run pinned scroll on desktop / tablet
         if (window.innerWidth < 768) {
             track.style.transform = 'none';
             if (progressLine) progressLine.style.width = '100%';
             return;
+        }
+
+        // Dynamically adjust section scroll height if total cards exceeds 4
+        if (totalCards > 4) {
+            section.style.height = `${Math.max(350, totalCards * 75)}vh`;
         }
 
         const rect = section.getBoundingClientRect();
@@ -746,10 +759,10 @@ function initHorizontalProjectsScroll() {
             progressLine.style.width = `${Math.round(progress * 100)}%`;
         }
 
-        // Update project number index (01, 02, 03, 04)
+        // Update project number index dynamically (01, 02, ... 06, etc.)
         if (counterBadge) {
-            const index = Math.min(4, Math.max(1, Math.floor(progress * 4) + 1));
-            counterBadge.textContent = `0${index}`;
+            const index = Math.min(totalCards, Math.max(1, Math.floor(progress * totalCards) + 1));
+            counterBadge.textContent = index < 10 ? `0${index}` : `${index}`;
         }
     }
 

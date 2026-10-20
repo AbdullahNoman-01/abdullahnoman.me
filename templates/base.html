@@ -557,129 +557,124 @@
                 <!-- Horizontal Overflow Track Wrapper -->
                 <div class="my-work-track-wrapper" id="myWorkTrackWrapper">
                     <div class="my-work-horizontal-track" id="myWorkTrack">
-                        <!-- Project 01: Drishti (Layout: Text Top, Image Bottom) -->
-                        <div class="work-card-h tilt-card order-text-top">
-                            <div class="work-content-box">
-                                <div class="work-card-header">
-                                    <span class="work-number">01</span>
-                                    <div class="work-meta">
-                                        <h3 class="work-name">Drishti</h3>
-                                        <span class="work-cat-tag">Full-Stack Platform</span>
+                        {% for project in projects %}
+                            {% if forloop.counter|divisibleby:2 %}
+                                <!-- Project {{ forloop.counter|stringformat:"02d" }}: {{ project.title }} (Alternating Layout: Image Top, Text Bottom) -->
+                                <div class="work-card-h tilt-card order-image-top">
+                                    <div class="work-image-frame">
+                                        {% if project.image %}
+                                            <img src="{{ project.image.url }}" alt="{{ project.title }}" class="work-img">
+                                        {% elif 'drishti' in project.title|lower %}
+                                            <img src="{% static 'media/project_drishti.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% elif 'vote' in project.title|lower %}
+                                            <img src="{% static 'media/project_votechain.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% elif 'shop' in project.title|lower %}
+                                            <img src="{% static 'media/project_web.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% elif '3d' in project.title|lower %}
+                                            <img src="{% static 'media/project_ml.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% else %}
+                                            <img src="{% static 'media/project_web.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% endif %}
+                                        <div class="work-overlay">
+                                            {% if project.github_url %}
+                                            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="work-link-btn"
+                                                title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
+                                            {% endif %}
+                                            {% if project.live_demo_url %}
+                                            <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer"
+                                                class="work-link-btn primary" title="Live Preview"><i
+                                                    class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="work-content-box">
+                                        <div class="work-card-header">
+                                            <span class="work-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                                            <div class="work-meta">
+                                                <h3 class="work-name">{{ project.title }}</h3>
+                                                <span class="work-cat-tag">{{ project.get_category_display|default:project.category }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="work-specs">
+                                            <h4 class="work-spec-heading">Tools and features</h4>
+                                            <p class="work-tech-text">{{ project.technologies }}</p>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="work-specs">
-                                    <h4 class="work-spec-heading">Tools and features</h4>
-                                    <p class="work-tech-text">Python, Django, React, PostgreSQL, REST APIs, WebSockets,
-                                        Tailwind</p>
-                                </div>
-                            </div>
-                            <div class="work-image-frame">
-                                <img src="{% static 'media/project_drishti.jpg' %}" alt="Drishti Platform"
-                                    class="work-img">
-                                <div class="work-overlay">
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn"
-                                        title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank"
-                                        class="work-link-btn primary" title="Live Preview"><i
-                                            class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card Divider Line -->
-                        <div class="work-card-divider"></div>
-
-                        <!-- Project 02: VoteChain (Alternating Layout: Image Top, Text Bottom) -->
-                        <div class="work-card-h tilt-card order-image-top">
-                            <div class="work-image-frame">
-                                <img src="{% static 'media/project_votechain.jpg' %}" alt="VoteChain System"
-                                    class="work-img">
-                                <div class="work-overlay">
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn"
-                                        title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank"
-                                        class="work-link-btn primary" title="Live Preview"><i
-                                            class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                </div>
-                            </div>
-                            <div class="work-content-box">
-                                <div class="work-card-header">
-                                    <span class="work-number">02</span>
-                                    <div class="work-meta">
-                                        <h3 class="work-name">VoteChain</h3>
-                                        <span class="work-cat-tag">Blockchain / Web3</span>
+                            {% else %}
+                                <!-- Project {{ forloop.counter|stringformat:"02d" }}: {{ project.title }} (Layout: Text Top, Image Bottom) -->
+                                <div class="work-card-h tilt-card order-text-top">
+                                    <div class="work-content-box">
+                                        <div class="work-card-header">
+                                            <span class="work-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                                            <div class="work-meta">
+                                                <h3 class="work-name">{{ project.title }}</h3>
+                                                <span class="work-cat-tag">{{ project.get_category_display|default:project.category }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="work-specs">
+                                            <h4 class="work-spec-heading">Tools and features</h4>
+                                            <p class="work-tech-text">{{ project.technologies }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="work-image-frame">
+                                        {% if project.image %}
+                                            <img src="{{ project.image.url }}" alt="{{ project.title }}" class="work-img">
+                                        {% elif 'drishti' in project.title|lower %}
+                                            <img src="{% static 'media/project_drishti.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% elif 'vote' in project.title|lower %}
+                                            <img src="{% static 'media/project_votechain.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% elif 'shop' in project.title|lower %}
+                                            <img src="{% static 'media/project_web.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% elif '3d' in project.title|lower %}
+                                            <img src="{% static 'media/project_ml.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% else %}
+                                            <img src="{% static 'media/project_drishti.jpg' %}" alt="{{ project.title }}" class="work-img">
+                                        {% endif %}
+                                        <div class="work-overlay">
+                                            {% if project.github_url %}
+                                            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="work-link-btn"
+                                                title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
+                                            {% endif %}
+                                            {% if project.live_demo_url %}
+                                            <a href="{{ project.live_demo_url }}" target="_blank" rel="noopener noreferrer"
+                                                class="work-link-btn primary" title="Live Preview"><i
+                                                    class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                                            {% endif %}
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="work-specs">
-                                    <h4 class="work-spec-heading">Tools and features</h4>
-                                    <p class="work-tech-text">Python, Django, React, Solidity, Web3.js, IPFS, PostgreSQL
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                            {% endif %}
 
-                        <!-- Card Divider Line -->
-                        <div class="work-card-divider"></div>
-
-                        <!-- Project 03: ShopSphere (Layout: Text Top, Image Bottom) -->
-                        <div class="work-card-h tilt-card order-text-top">
-                            <div class="work-content-box">
-                                <div class="work-card-header">
-                                    <span class="work-number">03</span>
-                                    <div class="work-meta">
-                                        <h3 class="work-name">ShopSphere</h3>
-                                        <span class="work-cat-tag">Full-Stack E-Commerce</span>
+                            {% if not forloop.last %}
+                            <!-- Card Divider Line -->
+                            <div class="work-card-divider"></div>
+                            {% endif %}
+                        {% empty %}
+                            <!-- Fallback Demo Projects if DB has no projects -->
+                            <div class="work-card-h tilt-card order-text-top">
+                                <div class="work-content-box">
+                                    <div class="work-card-header">
+                                        <span class="work-number">01</span>
+                                        <div class="work-meta">
+                                            <h3 class="work-name">Drishti</h3>
+                                            <span class="work-cat-tag">Full-Stack Platform</span>
+                                        </div>
+                                    </div>
+                                    <div class="work-specs">
+                                        <h4 class="work-spec-heading">Tools and features</h4>
+                                        <p class="work-tech-text">Python, Django, React, PostgreSQL, REST APIs, WebSockets, Tailwind</p>
                                     </div>
                                 </div>
-                                <div class="work-specs">
-                                    <h4 class="work-spec-heading">Tools and features</h4>
-                                    <p class="work-tech-text">Python, Django REST Framework, React, PostgreSQL, Redis,
-                                        Celery</p>
-                                </div>
-                            </div>
-                            <div class="work-image-frame">
-                                <img src="{% static 'media/project_web.jpg' %}" alt="ShopSphere Platform"
-                                    class="work-img">
-                                <div class="work-overlay">
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn"
-                                        title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank"
-                                        class="work-link-btn primary" title="Live Preview"><i
-                                            class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card Divider Line -->
-                        <div class="work-card-divider"></div>
-
-                        <!-- Project 04: 3D Interactive Portfolio (Alternating Layout: Image Top, Text Bottom) -->
-                        <div class="work-card-h tilt-card order-image-top">
-                            <div class="work-image-frame">
-                                <img src="{% static 'media/project_ml.jpg' %}" alt="3D Web Experience" class="work-img">
-                                <div class="work-overlay">
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn"
-                                        title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
-                                    <a href="https://github.com/AbdullahNoman-01" target="_blank"
-                                        class="work-link-btn primary" title="Live Preview"><i
-                                            class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
-                                </div>
-                            </div>
-                            <div class="work-content-box">
-                                <div class="work-card-header">
-                                    <span class="work-number">04</span>
-                                    <div class="work-meta">
-                                        <h3 class="work-name">3D Web Experience</h3>
-                                        <span class="work-cat-tag">Three.js & WebGL</span>
+                                <div class="work-image-frame">
+                                    <img src="{% static 'media/project_drishti.jpg' %}" alt="Drishti Platform" class="work-img">
+                                    <div class="work-overlay">
+                                        <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn" title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
+                                        <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn primary" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
                                     </div>
                                 </div>
-                                <div class="work-specs">
-                                    <h4 class="work-spec-heading">Tools and features</h4>
-                                    <p class="work-tech-text">Three.js, 3D WebGL, JavaScript ES6+, Django, CSS3
-                                        Glassmorphism</p>
-                                </div>
                             </div>
-                        </div>
+                        {% endfor %}
                     </div>
                 </div>
 
@@ -689,7 +684,7 @@
                         <div class="progress-fill-line" id="projectsProgressLine"></div>
                     </div>
                     <div class="project-counter-badge">
-                        <span id="currentProjectNumber">01</span> / 04
+                        <span id="currentProjectNumber">01</span> / <span id="totalProjectCount">{% if projects %}{{ projects.count|stringformat:"02d" }}{% else %}04{% endif %}</span>
                     </div>
                 </div>
             </div>
@@ -949,21 +944,21 @@
                     <div class="git-stat-card tilt-card">
                         <div class="git-icon"><i class="fa-solid fa-code-commit"></i></div>
                         <div class="git-info">
-                            <span class="git-count">850+</span>
+                            <span class="git-count">500+</span>
                             <span class="git-label">Total Commits in 2024</span>
                         </div>
                     </div>
                     <div class="git-stat-card tilt-card">
                         <div class="git-icon"><i class="fa-solid fa-book-bookmark"></i></div>
                         <div class="git-info">
-                            <span class="git-count">30+</span>
+                            <span class="git-count">20+</span>
                             <span class="git-label">Public Repositories</span>
                         </div>
                     </div>
                     <div class="git-stat-card tilt-card">
                         <div class="git-icon"><i class="fa-solid fa-star"></i></div>
                         <div class="git-info">
-                            <span class="git-count">65+</span>
+                            <span class="git-count">5+</span>
                             <span class="git-label">Repository Stars</span>
                         </div>
                     </div>
@@ -1016,7 +1011,7 @@
                                 </div>
                                 <div>
                                     <h3 class="leetcode-handle">Abdullah Noman</h3>
-                                    <span class="leetcode-username">@AbdullahNoman-01</span>
+                                    <span class="leetcode-username">abdullah_noman</span>
                                 </div>
                             </div>
                             <span class="leetcode-status-pill"><span class="leetcode-dot"></span> Active Solver</span>
@@ -1026,7 +1021,7 @@
                         <div class="leetcode-stats-overview">
                             <div class="leetcode-circle-progress">
                                 <div class="lc-circle-inner">
-                                    <span class="lc-total-number">200+</span>
+                                    <span class="lc-total-number">100+</span>
                                     <span class="lc-total-label">Solved</span>
                                 </div>
                             </div>
@@ -1034,7 +1029,7 @@
                                 <div class="lc-item-bar lc-easy">
                                     <div class="lc-bar-top">
                                         <span class="lc-diff-name">Easy</span>
-                                        <span class="lc-count">95 / 95</span>
+                                        <span class="lc-count">84 / 95</span>
                                     </div>
                                     <div class="lc-progress-track">
                                         <div class="lc-progress-fill easy" style="width: 85%;"></div>
@@ -1043,19 +1038,19 @@
                                 <div class="lc-item-bar lc-medium">
                                     <div class="lc-bar-top">
                                         <span class="lc-diff-name">Medium</span>
-                                        <span class="lc-count">85 / 85</span>
+                                        <span class="lc-count">26 / 85</span>
                                     </div>
                                     <div class="lc-progress-track">
-                                        <div class="lc-progress-fill medium" style="width: 75%;"></div>
+                                        <div class="lc-progress-fill medium" style="width: 40%;"></div>
                                     </div>
                                 </div>
                                 <div class="lc-item-bar lc-hard">
                                     <div class="lc-bar-top">
                                         <span class="lc-diff-name">Hard</span>
-                                        <span class="lc-count">20 / 20</span>
+                                        <span class="lc-count">4 / 20</span>
                                     </div>
                                     <div class="lc-progress-track">
-                                        <div class="lc-progress-fill hard" style="width: 45%;"></div>
+                                        <div class="lc-progress-fill hard" style="width: 30%;"></div>
                                     </div>
                                 </div>
                             </div>
@@ -1064,7 +1059,7 @@
                         <div class="leetcode-meta-stats">
                             <div class="lc-meta-box">
                                 <span class="lc-meta-title">Acceptance Rate</span>
-                                <span class="lc-meta-value">76.4%</span>
+                                <span class="lc-meta-value">80.4%</span>
                             </div>
                             <div class="lc-meta-box">
                                 <span class="lc-meta-title">Contest Rating</span>
@@ -1072,12 +1067,12 @@
                             </div>
                             <div class="lc-meta-box">
                                 <span class="lc-meta-title">Active Streak</span>
-                                <span class="lc-meta-value">50+ Days</span>
+                                <span class="lc-meta-value">460+ Days</span>
                             </div>
                         </div>
 
                         <div class="leetcode-footer-action">
-                            <a href="https://leetcode.com/u/AbdullahNoman-01/" target="_blank" rel="noopener noreferrer"
+                            <a href="https://leetcode.com/u/abdullah_noman1/" target="_blank" rel="noopener noreferrer"
                                 class="btn btn-leetcode">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 <span>Visit LeetCode Profile</span>
