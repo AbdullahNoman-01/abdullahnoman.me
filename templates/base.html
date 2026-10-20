@@ -1,0 +1,1172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{ profile.name|default:"Abdullah Noman" }} | Full-Stack Web Developer & Software Engineer</title>
+    <meta name="description"
+        content="Portfolio of Abdullah Noman - Full-Stack Web Developer specializing in Python, Django, DRF, React, and Software Engineering.">
+    <meta name="keywords"
+        content="Abdullah Noman, Software Engineer, Full-Stack Developer, Python, Django, DRF, React, C++, Portfolio, Web Developer">
+    <meta name="author" content="{{ profile.name|default:'Abdullah Noman' }}">
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:title" content="{{ profile.name|default:'Abdullah Noman' }} - Portfolio">
+    <meta property="og:description"
+        content="Full-Stack Web Developer exploring Modern Web Architecture, Django, React, and Software Engineering.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Devicon Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <!-- Three.js CDN for 3D Interactive Model Canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body class="theme-dark">
+    <!-- Ambient Tech Grid & Glow Background -->
+    <div class="cyber-background">
+        <div class="cyber-grid"></div>
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+        <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar" id="topNavbar">
+        <div class="nav-container">
+            <a href="#about" class="brand-logo" id="brandLogo">
+                <div class="brand-badge">
+                    <span class="live-dot"></span>
+                    <span class="brand-code">abdullahnoman.me</span>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <!-- Resume Top Button -->
+                <a href="{% url 'download_resume' %}" class="btn-top-resume" id="topResumeBtn" title="Download Resume">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Resume</span>
+                </a>
+
+                <!-- Social Links -->
+                <div class="social-links-header">
+                    <a href="{{ profile.linkedin_url|default:'https://linkedin.com/' }}" target="_blank"
+                        rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon-btn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="{{ profile.github_url|default:'https://github.com/AbdullahNoman-01' }}" target="_blank"
+                        rel="noopener noreferrer" aria-label="GitHub" class="social-icon-btn">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://wa.me/{{ profile.whatsapp_number|default:'8801700000000' }}" target="_blank"
+                        rel="noopener noreferrer" aria-label="WhatsApp" class="social-icon-btn">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="{{ profile.facebook_url|default:'https://facebook.com/' }}" target="_blank"
+                        rel="noopener noreferrer" aria-label="Facebook" class="social-icon-btn">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
+
+                <div class="nav-divider"></div>
+
+                <!-- Dark / Light Theme Toggle -->
+                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark/Light Mode"
+                    title="Toggle Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+
+                <!-- Mobile Navigation Menu Toggle -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Left Vertical Pill Navigation -->
+    <aside class="floating-left-nav" id="leftNavRail">
+        <nav class="vertical-nav-pill" aria-label="Section Navigation">
+            <div class="active-indicator-track">
+                <div class="active-indicator-pill" id="navIndicator"></div>
+            </div>
+            <ul class="nav-pill-list">
+                <li><a href="#about" class="nav-pill-link active" data-section="about" id="navLinkAbout">About</a></li>
+                <li><a href="#experience" class="nav-pill-link" data-section="experience" id="navLinkExperience">Experience</a></li>
+                <li><a href="#skills" class="nav-pill-link" data-section="skills" id="navLinkSkills">Tech Stack</a></li>
+                <li><a href="#projects" class="nav-pill-link" data-section="projects" id="navLinkProjects">My Work</a></li>
+                <li><a href="#education" class="nav-pill-link" data-section="education" id="navLinkEducation">Education</a></li>
+                <li><a href="#certifications" class="nav-pill-link" data-section="certifications" id="navLinkCertifications">Certifications</a></li>
+                <li><a href="#achievements" class="nav-pill-link" data-section="achievements" id="navLinkAchievements">Achievements</a></li>
+                <li><a href="#resume" class="nav-pill-link" data-section="resume" id="navLinkResume">Resume</a></li>
+                <li><a href="#github" class="nav-pill-link" data-section="github" id="navLinkGithub">GitHub</a></li>
+                <li><a href="#leetcode" class="nav-pill-link" data-section="leetcode" id="navLinkLeetcode">LeetCode</a></li>
+                <li><a href="#contact" class="nav-pill-link" data-section="contact" id="navLinkContact">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <div class="brand-code">abdullahnoman.me</div>
+            <button class="close-drawer-btn" id="closeDrawerBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="drawer-list">
+            <li><a href="#about" class="drawer-link">About</a></li>
+            <li><a href="#experience" class="drawer-link">Experience</a></li>
+            <li><a href="#skills" class="drawer-link">Tech Stack</a></li>
+            <li><a href="#projects" class="drawer-link">My Work</a></li>
+            <li><a href="#education" class="drawer-link">Education</a></li>
+            <li><a href="#certifications" class="drawer-link">Certifications</a></li>
+            <li><a href="#achievements" class="drawer-link">Achievements</a></li>
+            <li><a href="#resume" class="drawer-link">Resume</a></li>
+            <li><a href="#github" class="drawer-link">GitHub</a></li>
+            <li><a href="#leetcode" class="drawer-link">LeetCode</a></li>
+            <li><a href="#contact" class="drawer-link">Contact</a></li>
+        </ul>
+        <div class="drawer-cta">
+            <a href="{% url 'download_resume' %}" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-download"></i> Download Resume
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="portfolio-main">
+
+        <!-- 1. HERO & ABOUT SECTION (Main Showcase) -->
+        <section id="about" class="section hero-section">
+            <div class="section-container hero-layout">
+                <!-- Hero Left: Text Content -->
+                <div class="hero-content" data-aos="fade-right">
+                    <div class="status-badge-container">
+                        <span class="status-pill">
+                            <span class="pulse-indicator"></span>
+                            {{ profile.status_pill|default:"Python & Django Developer • React Learner • Building Real-World Projects" }}
+                        </span>
+                    </div>
+
+                    <div class="hero-intro">
+                        <span class="greeting-text">Hi, I'm</span>
+                        <h1 class="hero-name" id="heroName">
+                            <span class="text-gradient">{{ profile.name|default:"Abdullah Noman" }}</span>
+                        </h1>
+                        <h2 class="hero-title" id="typedTitle">
+                            <span class="typewriter-text">{{ profile.title|default:"Full Stack Developer" }}</span>
+                            <span class="cursor-caret">|</span>
+                        </h2>
+                        <p class="hero-subtitle">
+                            {{ profile.tagline|default:"Exploring Web Development & Software Engineering" }}
+                        </p>
+                    </div>
+
+                    <p class="hero-bio">
+                        {{ profile.bio|default:"I’m a passionate Full-Stack Web Developer specializing in Python, Django, Django REST Framework, and React. I enjoy building secure, scalable, and responsive web applications using modern technologies. Currently exploring Software Engineering, REST APIs, database management, and innovative web development solutions." }}
+                    </p>
+
+                    <!-- Skill Tags / Pills Matching User State -->
+                    <div class="hero-tags-cloud">
+                        <span class="tech-tag"><i class="fa-solid fa-code"></i> Full Stack Developer</span>
+                        <span class="tech-tag"><i class="fa-brands fa-python"></i> Django & React</span>
+                        <span class="tech-tag"><i class="fa-solid fa-server"></i> Django Rest Framework</span>
+                        <span class="tech-tag"><i class="fa-solid fa-laptop-code"></i> C & C++ With OOP</span>
+                        <span class="tech-tag"><i class="fa-solid fa-diagram-project"></i> Data Structures & Algorithms</span>
+                        <span class="tech-tag"><i class="fa-solid fa-lightbulb"></i> Problem Solver</span>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn btn-primary" id="btnViewProjects">
+                            <span>View My Projects</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </a>
+                        <a href="{% url 'download_resume' %}" class="btn btn-outline" id="btnViewResume">
+                            <i class="fa-regular fa-file-lines"></i>
+                            <span>View Resume</span>
+                        </a>
+                        <a href="#contact" class="btn btn-ghost" id="btnContactMe">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>Contact Me</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Interactive 3D Model & Avatar Showcase Card -->
+                <div class="hero-visual" data-aos="fade-left">
+                    <div class="visual-wrapper">
+                        <!-- Three.js 3D Interactive Model Canvas Container -->
+                        <div class="three-canvas-container" id="threeCanvasContainer"
+                            title="Drag and rotate the 3D model!">
+                            <div class="three-overlay-badge">
+                                <i class="fa-solid fa-cube"></i>
+                                <span>Interactive 3D</span>
+                            </div>
+                            <canvas id="heroThreeCanvas"></canvas>
+                        </div>
+
+                        <!-- 3D Parallax Avatar Card -->
+                        <div class="avatar-card-container tilt-card" id="avatarTiltCard">
+                            <div class="avatar-hud-ring">
+                                <div class="outer-rotating-ring"></div>
+                                <div class="avatar-image-frame">
+                                    {% if profile.avatar %}
+                                    <img src="{{ profile.avatar.url }}" alt="{{ profile.name }}" class="avatar-img"
+                                        id="avatarImage">
+                                    {% else %}
+                                    <img src="{% static 'media/avatar.jpg' %}"
+                                        alt="{{ profile.name|default:'Abdullah Noman' }}" class="avatar-img"
+                                        id="avatarImage">
+                                    {% endif %}
+                                </div>
+                                <div class="open-to-work-pill">
+                                    <span class="green-dot"></span>
+                                    <span>OPEN TO WORK</span>
+                                </div>
+                            </div>
+
+                            <!-- Buttons Below Avatar -->
+                            <div class="avatar-actions-bar">
+                                <a href="{% url 'download_resume' %}" class="avatar-btn btn-resume-accent"
+                                    id="btnAvatarDownloadResume">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Download Resume</span>
+                                </a>
+                                <a href="#projects" class="avatar-btn btn-projects-subtle" id="btnAvatarViewProjects">
+                                    <span>View Projects</span>
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </a>
+                                <a href="{{ profile.blog_url|default:'#' }}" target="_blank"
+                                    class="avatar-btn btn-blog-neon" id="btnAvatarBlog">
+                                    <i class="fa-solid fa-newspaper"></i>
+                                    <span>Blog</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Highlights Counter Bar -->
+            <div class="hero-metrics-bar">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-number">20+</span>
+                        <span class="metric-label">Completed Projects</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-code"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-number">200+</span>
+                        <span class="metric-label">DSA & LeetCode Problems</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-number">3.60</span>
+                        <span class="metric-label">Academic CGPA</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-number">100%</span>
+                        <span class="metric-label">Passion & Dedication</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CAREER & EXPERIENCE SECTION (Matching User Image 1) -->
+        <section id="experience" class="section experience-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <h2 class="career-title">My career & <span class="purple-gradient-text">experience</span></h2>
+                </div>
+
+                <div class="career-timeline-wrapper">
+                    <!-- Central Glowing Vertical Line with Node -->
+                    <div class="career-timeline-line">
+                        <div class="career-glowing-node"></div>
+                    </div>
+
+                    <div class="career-timeline-list">
+                        <!-- Item 1: NOW -->
+                        <div class="career-row" data-aos="fade-up">
+                            <div class="career-role-col">
+                                <h3 class="career-role-title">Learning Something New</h3>
+                                <span class="career-sub-label">Self-Development</span>
+                            </div>
+                            <div class="career-year-col">
+                                <span class="career-year-badge">NOW</span>
+                            </div>
+                            <div class="career-desc-col">
+                                <p>Continuously exploring emerging technologies, researching advanced architectures, full-stack scalability, and pushing the boundaries of modern software engineering.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: 2025 -->
+                        <div class="career-row" data-aos="fade-up">
+                            <div class="career-role-col">
+                                <h3 class="career-role-title">Full-Stack Developer</h3>
+                                <span class="career-sub-label">Freelance & Projects</span>
+                            </div>
+                            <div class="career-year-col">
+                                <span class="career-year-badge">2025</span>
+                            </div>
+                            <div class="career-desc-col">
+                                <p>Developing full-stack web applications with Python, Django, DRF, and React. Crafting RESTful API backends, real-time WebSockets, and production-grade architectures.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3: 2024 -->
+                        <div class="career-row" data-aos="fade-up">
+                            <div class="career-role-col">
+                                <h3 class="career-role-title">Backend Developer</h3>
+                                <span class="career-sub-label">Freelance & Projects</span>
+                            </div>
+                            <div class="career-year-col">
+                                <span class="career-year-badge">2024</span>
+                            </div>
+                            <div class="career-desc-col">
+                                <p>Built complete web applications from frontend to backend. Developed responsive UIs, RESTful APIs, and database solutions for various clients and practical projects.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 4: 2023 -->
+                        <div class="career-row" data-aos="fade-up">
+                            <div class="career-role-col">
+                                <h3 class="career-role-title">Python Developer</h3>
+                                <span class="career-sub-label">Self-Taught & Projects</span>
+                            </div>
+                            <div class="career-year-col">
+                                <span class="career-year-badge">2023</span>
+                            </div>
+                            <div class="career-desc-col">
+                                <p>Dove deep into Python programming, building automation scripts, bots, algorithms, and mastering the core fundamentals of software engineering and problem-solving.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 5: 2022 -->
+                        <div class="career-row" data-aos="fade-up">
+                            <div class="career-role-col">
+                                <h3 class="career-role-title">Graphic Designer</h3>
+                                <span class="career-sub-label">Freelance</span>
+                            </div>
+                            <div class="career-year-col">
+                                <span class="career-year-badge">2022</span>
+                            </div>
+                            <div class="career-desc-col">
+                                <p>Started my creative journey as a graphic designer, creating logos, banners, UI layouts, and visual digital content. This sparked my deep passion for technology and digital design.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 6: 2021 -->
+                        <div class="career-row" data-aos="fade-up">
+                            <div class="career-role-col">
+                                <h3 class="career-role-title">Microsoft Office</h3>
+                                <span class="career-sub-label">Begin Learning</span>
+                            </div>
+                            <div class="career-year-col">
+                                <span class="career-year-badge">2021</span>
+                            </div>
+                            <div class="career-desc-col">
+                                <p>Started my journey into the digital world by learning Microsoft Office tools and digital workflows. This foundational step introduced me to computers and sparked my curiosity for technology.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TECH STACK SECTION (Matching User Image 2) -->
+        <section id="skills" class="section tech-stack-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <h2 class="tech-stack-title">TECH STACK</h2>
+                    <p class="section-subtitle">Core technologies, frameworks, cloud tools, and developer platforms I actively use.</p>
+                </div>
+
+                <!-- Cosmic Wireframe Sphere Backdrop & Glowing Tech Grid -->
+                <div class="tech-stack-universe">
+                    <div class="cosmic-sphere-backdrop">
+                        <div class="wireframe-sphere"></div>
+                        <div class="cosmic-purple-glow"></div>
+                    </div>
+
+                    <!-- Tech Cards Grid Tiered Matrix -->
+                    <div class="tech-stack-matrix">
+                        <!-- Row 1: Languages & Core Web -->
+                        <div class="tech-card tilt-card" title="Python"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+                        <div class="tech-card tilt-card" title="JavaScript"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+                        <div class="tech-card tilt-card" title="C"><i class="devicon-c-plain colored"></i><span>C</span></div>
+                        <div class="tech-card tilt-card" title="C++"><i class="devicon-cplusplus-plain colored"></i><span>C++</span></div>
+                        <div class="tech-card tilt-card" title="HTML5"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+                        <div class="tech-card tilt-card" title="CSS3"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+                        <div class="tech-card tilt-card" title="React"><i class="devicon-react-original colored"></i><span>React</span></div>
+                        <div class="tech-card tilt-card" title="Bootstrap"><i class="devicon-bootstrap-plain colored"></i><span>Bootstrap</span></div>
+                        <div class="tech-card tilt-card" title="Tailwind CSS"><i class="devicon-tailwindcss-original colored"></i><span>Tailwind</span></div>
+
+                        <!-- Row 2: Frameworks, APIs & Databases -->
+                        <div class="tech-card tilt-card" title="Django"><i class="devicon-django-plain"></i><span>Django</span></div>
+                        <div class="tech-card tilt-card" title="Django REST Framework"><i class="fa-solid fa-server color-cyan"></i><span>DRF</span></div>
+                        <div class="tech-card tilt-card" title="PostgreSQL"><i class="devicon-postgresql-plain colored"></i><span>PostgreSQL</span></div>
+                        <div class="tech-card tilt-card" title="MySQL"><i class="devicon-mysql-plain colored"></i><span>MySQL</span></div>
+                        <div class="tech-card tilt-card" title="SQLite"><i class="devicon-sqlite-plain colored"></i><span>SQLite</span></div>
+                        <div class="tech-card tilt-card" title="WebSocket"><i class="fa-solid fa-bolt-lightning color-yellow"></i><span>WebSocket</span></div>
+                        <div class="tech-card tilt-card" title="Three.js"><i class="devicon-threejs-original"></i><span>Three.js</span></div>
+                        <div class="tech-card tilt-card" title="3D WebGL"><i class="fa-solid fa-cube color-purple"></i><span>3D WebGL</span></div>
+
+                        <!-- Row 3: DevOps, Cloud & Deployment -->
+                        <div class="tech-card tilt-card" title="Git"><i class="devicon-git-plain colored"></i><span>Git</span></div>
+                        <div class="tech-card tilt-card" title="GitHub"><i class="devicon-github-original"></i><span>GitHub</span></div>
+                        <div class="tech-card tilt-card" title="Linux"><i class="devicon-linux-plain colored"></i><span>Linux</span></div>
+                        <div class="tech-card tilt-card" title="AWS"><i class="devicon-amazonwebservices-plain-wordmark colored"></i><span>AWS</span></div>
+                        <div class="tech-card tilt-card" title="VPS Hosting"><i class="fa-solid fa-network-wired color-cyan"></i><span>VPS</span></div>
+                        <div class="tech-card tilt-card" title="Vercel"><i class="devicon-vercel-original"></i><span>Vercel</span></div>
+                        <div class="tech-card tilt-card" title="Render"><i class="fa-solid fa-cloud-arrow-up color-purple"></i><span>Render</span></div>
+
+                        <!-- Row 4: Tools & Modern IDEs -->
+                        <div class="tech-card tilt-card" title="VS Code"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+                        <div class="tech-card tilt-card" title="Postman"><i class="devicon-postman-plain colored"></i><span>Postman</span></div>
+                        <div class="tech-card tilt-card" title="Adobe Photoshop"><i class="devicon-photoshop-plain colored"></i><span>Photoshop</span></div>
+                        <div class="tech-card tilt-card" title="Jupyter"><i class="devicon-jupyter-plain colored"></i><span>Jupyter</span></div>
+                        <div class="tech-card tilt-card" title="Cursor AI"><i class="fa-solid fa-terminal color-cyan"></i><span>Cursor</span></div>
+                        <div class="tech-card tilt-card" title="Claude AI"><i class="fa-solid fa-brain color-orange"></i><span>Claude</span></div>
+                        <div class="tech-card tilt-card" title="Antigravity"><i class="fa-solid fa-rocket color-pink"></i><span>Antigravity</span></div>
+
+                        <!-- Row 5: CS Fundamentals & Office -->
+                        <div class="tech-card tilt-card" title="MS Office"><i class="fa-solid fa-file-word color-blue"></i><span>MS Office</span></div>
+                        <div class="tech-card tilt-card" title="Data Structures"><i class="fa-solid fa-diagram-project color-cyan"></i><span>Data Struct</span></div>
+                        <div class="tech-card tilt-card" title="Algorithms"><i class="fa-solid fa-code-fork color-green"></i><span>Algorithms</span></div>
+                        <div class="tech-card tilt-card" title="Object-Oriented Programming"><i class="fa-solid fa-cubes color-purple"></i><span>OOP</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MY WORK / PROJECTS SECTION (Matching User Image 3) -->
+        <section id="projects" class="section projects-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="my-work-title"><span class="purple-dot-accent"></span> My <span class="purple-gradient-text">Work</span></h2>
+                </div>
+
+                <!-- Projects Showcase Multi-Card Layout Matching Screenshot 3 -->
+                <div class="my-work-grid">
+                    <!-- Project 01: Drishti -->
+                    <div class="work-card tilt-card">
+                        <div class="work-card-header">
+                            <span class="work-number">01</span>
+                            <div class="work-meta">
+                                <h3 class="work-name">Drishti</h3>
+                                <span class="work-cat-tag">Full-Stack Platform</span>
+                            </div>
+                        </div>
+                        <div class="work-specs">
+                            <h4 class="work-spec-heading">Tools and features</h4>
+                            <p class="work-tech-text">Python, Django, React, PostgreSQL, REST APIs, WebSockets, Tailwind</p>
+                        </div>
+                        <div class="work-image-frame">
+                            <img src="{% static 'media/project_drishti.jpg' %}" alt="Drishti Platform" class="work-img">
+                            <div class="work-overlay">
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn" title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn primary" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 02: VoteChain -->
+                    <div class="work-card tilt-card">
+                        <div class="work-card-header">
+                            <span class="work-number">02</span>
+                            <div class="work-meta">
+                                <h3 class="work-name">VoteChain</h3>
+                                <span class="work-cat-tag">Blockchain / Web3</span>
+                            </div>
+                        </div>
+                        <div class="work-specs">
+                            <h4 class="work-spec-heading">Tools and features</h4>
+                            <p class="work-tech-text">Python, Django, React, Solidity, Web3.js, IPFS, PostgreSQL</p>
+                        </div>
+                        <div class="work-image-frame">
+                            <img src="{% static 'media/project_votechain.jpg' %}" alt="VoteChain System" class="work-img">
+                            <div class="work-overlay">
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn" title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn primary" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 03: ShopSphere -->
+                    <div class="work-card tilt-card">
+                        <div class="work-card-header">
+                            <span class="work-number">03</span>
+                            <div class="work-meta">
+                                <h3 class="work-name">ShopSphere</h3>
+                                <span class="work-cat-tag">Full-Stack E-Commerce</span>
+                            </div>
+                        </div>
+                        <div class="work-specs">
+                            <h4 class="work-spec-heading">Tools and features</h4>
+                            <p class="work-tech-text">Python, Django REST Framework, React, PostgreSQL, Redis, Celery</p>
+                        </div>
+                        <div class="work-image-frame">
+                            <img src="{% static 'media/project_web.jpg' %}" alt="ShopSphere Platform" class="work-img">
+                            <div class="work-overlay">
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn" title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn primary" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 04: 3D Interactive Portfolio -->
+                    <div class="work-card tilt-card">
+                        <div class="work-card-header">
+                            <span class="work-number">04</span>
+                            <div class="work-meta">
+                                <h3 class="work-name">3D Web Experience</h3>
+                                <span class="work-cat-tag">Three.js & WebGL</span>
+                            </div>
+                        </div>
+                        <div class="work-specs">
+                            <h4 class="work-spec-heading">Tools and features</h4>
+                            <p class="work-tech-text">Three.js, 3D WebGL, JavaScript ES6+, Django, CSS3 Glassmorphism</p>
+                        </div>
+                        <div class="work-image-frame">
+                            <img src="{% static 'media/project_ml.jpg' %}" alt="3D Web Experience" class="work-img">
+                            <div class="work-overlay">
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn" title="GitHub Code"><i class="fa-brands fa-github"></i> Code</a>
+                                <a href="https://github.com/AbdullahNoman-01" target="_blank" class="work-link-btn primary" title="Live Preview"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EDUCATION SECTION -->
+        <section id="education" class="section education-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-graduation-cap"></i> ACADEMIC PATH</span>
+                    <h2 class="section-title">Education & Academic Background</h2>
+                    <p class="section-subtitle">Foundations of computer science, software engineering principles, and mathematics.</p>
+                </div>
+
+                <div class="timeline-container">
+                    {% for edu in educations %}
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-marker">
+                            <div class="marker-dot"></div>
+                            <div class="marker-line"></div>
+                        </div>
+                        <div class="timeline-content tilt-card">
+                            <div class="timeline-header">
+                                <span class="timeline-year">{{ edu.start_year }} – {{ edu.end_year }}</span>
+                                <span class="timeline-grade">{{ edu.grade }}</span>
+                            </div>
+                            <h3 class="timeline-degree">{{ edu.degree }}</h3>
+                            <h4 class="timeline-institution"><i class="fa-solid fa-building-columns"></i> {{ edu.institution }}</h4>
+                            <p class="timeline-description">{{ edu.description }}</p>
+                            <div class="coursework-tags">
+                                <span class="cw-tag">Data Structures</span>
+                                <span class="cw-tag">Algorithms</span>
+                                <span class="cw-tag">Database Management</span>
+                                <span class="cw-tag">Operating Systems</span>
+                                <span class="cw-tag">Computer Networks</span>
+                                <span class="cw-tag">OOP & Software Engineering</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="timeline-item">
+                        <div class="timeline-marker"><div class="marker-dot"></div></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2022 – Present</span>
+                            <h3 class="timeline-degree">B.Sc. in Computer Science & Engineering</h3>
+                            <h4 class="timeline-institution">Leading University</h4>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CERTIFICATIONS SECTION -->
+        <section id="certifications" class="section certs-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-certificate"></i> CREDENTIALS</span>
+                    <h2 class="section-title">Certifications & Honors</h2>
+                    <p class="section-subtitle">Verified professional credentials and specialized technical programs.</p>
+                </div>
+
+                <div class="certs-grid">
+                    {% for cert in certifications %}
+                    <div class="cert-card tilt-card">
+                        <div class="cert-badge-glow">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="cert-body">
+                            <span class="cert-date">{{ cert.issue_date }}</span>
+                            <h3 class="cert-title">{{ cert.title }}</h3>
+                            <h4 class="cert-issuer"><i class="fa-solid fa-building-shield"></i> {{ cert.issuer }}</h4>
+                            {% if cert.credential_id %}
+                            <div class="cert-id-tag">ID: <code>{{ cert.credential_id }}</code></div>
+                            {% endif %}
+                            {% if cert.credential_url %}
+                            <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" class="btn-cert-verify">
+                                <span>Verify Credential</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="cert-card">
+                        <div class="cert-badge-glow"><i class="fa-solid fa-award"></i></div>
+                        <div class="cert-body">
+                            <span class="cert-date">2024</span>
+                            <h3 class="cert-title">Full Stack Web Development with Django & React</h3>
+                            <h4 class="cert-issuer">Meta / Coursera</h4>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ACHIEVEMENTS SECTION -->
+        <section id="achievements" class="section achievements-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-trophy"></i> MILESTONES</span>
+                    <h2 class="section-title">Key Achievements</h2>
+                    <p class="section-subtitle">Competitions, awards, and recognitions earned along the engineering journey.</p>
+                </div>
+
+                <div class="achievements-grid">
+                    {% for item in achievements %}
+                    <div class="achievement-card tilt-card">
+                        <div class="achievement-icon-circle">
+                            <i class="fa-solid {{ item.icon }}"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <div class="achievement-meta">
+                                <span class="ach-org">{{ item.organization }}</span>
+                                <span class="ach-date">{{ item.date }}</span>
+                            </div>
+                            <h3 class="ach-title">{{ item.title }}</h3>
+                            <p class="ach-desc">{{ item.description }}</p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="achievement-card">
+                        <div class="achievement-icon-circle"><i class="fa-solid fa-trophy"></i></div>
+                        <div class="achievement-info">
+                            <h3 class="ach-title">Inter-University Hackathon Finalist</h3>
+                            <p class="ach-desc">Recognized for designing scalable full-stack web solutions in university hackathons.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. RESUME DEDICATED HUB SECTION -->
+        <section id="resume" class="section resume-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-regular fa-file-pdf"></i> CURRICULUM VITAE</span>
+                    <h2 class="section-title">Resume & Qualifications</h2>
+                    <p class="section-subtitle">Download official resume or inspect key qualifications directly.</p>
+                </div>
+
+                <div class="resume-hub-card">
+                    <div class="resume-hub-left">
+                        <div class="resume-preview-sheet">
+                            <div class="sheet-header">
+                                <div class="sheet-avatar">
+                                    <span class="sheet-initials">AN</span>
+                                </div>
+                                <div class="sheet-meta">
+                                    <h4>{{ profile.name|default:"Abdullah Noman" }}</h4>
+                                    <p>{{ profile.title|default:"Full-Stack Web Developer & Software Engineer" }}</p>
+                                    <span class="sheet-location"><i class="fa-solid fa-location-dot"></i> {{ profile.location|default:"Dhaka, Bangladesh" }}</span>
+                                </div>
+                            </div>
+                            <div class="sheet-body-preview">
+                                <div class="sheet-section-block">
+                                    <div class="sheet-block-title">Core Competencies</div>
+                                    <div class="sheet-skills-pills">
+                                        <span>Python</span><span>Django</span><span>DRF</span><span>React</span>
+                                        <span>PostgreSQL</span><span>MySQL</span><span>C++</span><span>Data Structures</span>
+                                        <span>Algorithms</span><span>WebSockets</span><span>Docker</span>
+                                    </div>
+                                </div>
+                                <div class="sheet-section-block">
+                                    <div class="sheet-block-title">Education</div>
+                                    <p><strong>B.Sc. in Computer Science & Engineering</strong> (CGPA: 3.60 / 4.00)</p>
+                                </div>
+                                <div class="sheet-watermark">
+                                    <i class="fa-solid fa-shield-halved"></i> Verified Developer Portfolio
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resume-hub-right">
+                        <h3 class="hub-title">Ready for Impactful Roles</h3>
+                        <p class="hub-desc">
+                            Looking for Software Engineering, Full-Stack Web Development, or Python/Django Developer roles and internship opportunities. Passionate about writing scalable, clean code and solving challenging problems.
+                        </p>
+
+                        <div class="hub-features">
+                            <div class="hub-feat-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Proficient in Python, Django, DRF, React, PostgreSQL & Modern Web Stack</span>
+                            </div>
+                            <div class="hub-feat-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Strong foundation in Data Structures, Algorithms, and Object-Oriented Design</span>
+                            </div>
+                            <div class="hub-feat-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Hands-on experience building production-grade, secure REST APIs and WebSockets</span>
+                            </div>
+                        </div>
+
+                        <div class="resume-actions-group">
+                            <!-- Direct Download URL via Django Backend -->
+                            <a href="{% url 'download_resume' %}" class="btn btn-primary btn-large" id="btnResumeDownloadMain">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Download PDF Resume</span>
+                            </a>
+                            <button class="btn btn-outline btn-large" id="btnOpenResumeModal">
+                                <i class="fa-solid fa-eye"></i>
+                                <span>Quick Preview</span>
+                            </button>
+                        </div>
+                        <span class="resume-note"><i class="fa-solid fa-shield-check"></i> Document format: ATS-friendly PDF • Regularly updated</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. GITHUB ACTIVITY SECTION -->
+        <section id="github" class="section github-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-brands fa-github"></i> OPEN SOURCE</span>
+                    <h2 class="section-title">GitHub Activity & Contributions</h2>
+                    <p class="section-subtitle">Consistent commits, open source code repositories, and continuous algorithmic problem solving.</p>
+                </div>
+
+                <div class="github-stats-grid">
+                    <div class="git-stat-card tilt-card">
+                        <div class="git-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="git-info">
+                            <span class="git-count">180+ Days</span>
+                            <span class="git-label">Active Coding Streak</span>
+                        </div>
+                    </div>
+                    <div class="git-stat-card tilt-card">
+                        <div class="git-icon"><i class="fa-solid fa-code-commit"></i></div>
+                        <div class="git-info">
+                            <span class="git-count">850+</span>
+                            <span class="git-label">Total Commits in 2024</span>
+                        </div>
+                    </div>
+                    <div class="git-stat-card tilt-card">
+                        <div class="git-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div class="git-info">
+                            <span class="git-count">30+</span>
+                            <span class="git-label">Public Repositories</span>
+                        </div>
+                    </div>
+                    <div class="git-stat-card tilt-card">
+                        <div class="git-icon"><i class="fa-solid fa-star"></i></div>
+                        <div class="git-info">
+                            <span class="git-count">65+</span>
+                            <span class="git-label">Repository Stars</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Simulated Contribution Matrix -->
+                <div class="github-heatmap-container tilt-card">
+                    <div class="heatmap-header">
+                        <span><i class="fa-brands fa-git-alt"></i> Contribution Matrix & Activity Timeline</span>
+                        <a href="{{ profile.github_url|default:'https://github.com/AbdullahNoman-01' }}" target="_blank" class="git-profile-link">
+                            <span>Visit GitHub Profile</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <div class="heatmap-grid" id="gitHeatmapGrid">
+                        <!-- Heatmap squares generated by JavaScript -->
+                    </div>
+                    <div class="heatmap-legend">
+                        <span>Less</span>
+                        <span class="heat-box lvl-0"></span>
+                        <span class="heat-box lvl-1"></span>
+                        <span class="heat-box lvl-2"></span>
+                        <span class="heat-box lvl-3"></span>
+                        <span class="heat-box lvl-4"></span>
+                        <span>More Activity</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. LEETCODE PROFILE & DSA MASTERY SECTION (Right below GitHub!) -->
+        <section id="leetcode" class="section leetcode-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge leetcode-badge"><i class="fa-solid fa-code"></i> PROBLEM SOLVING & ALGORITHMS</span>
+                    <h2 class="section-title">LeetCode Profile & DSA Mastery</h2>
+                    <p class="section-subtitle">Consistent problem solving, algorithmic challenges, and core computer science problem sets.</p>
+                </div>
+
+                <div class="leetcode-layout-grid">
+                    <!-- Left: LeetCode Stats Card -->
+                    <div class="leetcode-card tilt-card">
+                        <div class="leetcode-card-header">
+                            <div class="leetcode-brand">
+                                <div class="leetcode-logo-circle">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div>
+                                    <h3 class="leetcode-handle">Abdullah Noman</h3>
+                                    <span class="leetcode-username">@AbdullahNoman-01</span>
+                                </div>
+                            </div>
+                            <span class="leetcode-status-pill"><span class="leetcode-dot"></span> Active Solver</span>
+                        </div>
+
+                        <!-- Big Circular Counter -->
+                        <div class="leetcode-stats-overview">
+                            <div class="leetcode-circle-progress">
+                                <div class="lc-circle-inner">
+                                    <span class="lc-total-number">200+</span>
+                                    <span class="lc-total-label">Solved</span>
+                                </div>
+                            </div>
+                            <div class="leetcode-breakdown-list">
+                                <div class="lc-item-bar lc-easy">
+                                    <div class="lc-bar-top">
+                                        <span class="lc-diff-name">Easy</span>
+                                        <span class="lc-count">95 / 95</span>
+                                    </div>
+                                    <div class="lc-progress-track"><div class="lc-progress-fill easy" style="width: 85%;"></div></div>
+                                </div>
+                                <div class="lc-item-bar lc-medium">
+                                    <div class="lc-bar-top">
+                                        <span class="lc-diff-name">Medium</span>
+                                        <span class="lc-count">85 / 85</span>
+                                    </div>
+                                    <div class="lc-progress-track"><div class="lc-progress-fill medium" style="width: 75%;"></div></div>
+                                </div>
+                                <div class="lc-item-bar lc-hard">
+                                    <div class="lc-bar-top">
+                                        <span class="lc-diff-name">Hard</span>
+                                        <span class="lc-count">20 / 20</span>
+                                    </div>
+                                    <div class="lc-progress-track"><div class="lc-progress-fill hard" style="width: 45%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="leetcode-meta-stats">
+                            <div class="lc-meta-box">
+                                <span class="lc-meta-title">Acceptance Rate</span>
+                                <span class="lc-meta-value">76.4%</span>
+                            </div>
+                            <div class="lc-meta-box">
+                                <span class="lc-meta-title">Contest Rating</span>
+                                <span class="lc-meta-value">Top 15%</span>
+                            </div>
+                            <div class="lc-meta-box">
+                                <span class="lc-meta-title">Active Streak</span>
+                                <span class="lc-meta-value">50+ Days</span>
+                            </div>
+                        </div>
+
+                        <div class="leetcode-footer-action">
+                            <a href="https://leetcode.com/u/AbdullahNoman-01/" target="_blank" rel="noopener noreferrer" class="btn btn-leetcode">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>Visit LeetCode Profile</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Algorithmic Topics & Core Focus -->
+                    <div class="leetcode-topics-column">
+                        <div class="topics-card tilt-card">
+                            <h3 class="topics-title"><i class="fa-solid fa-brain"></i> Algorithmic Mastery & Focus Areas</h3>
+                            <p class="topics-desc">Key computer science data structures and paradigms practiced through competitive programming and algorithmic puzzles.</p>
+
+                            <div class="topics-grid">
+                                <div class="topic-chip"><i class="fa-solid fa-code-fork"></i> Dynamic Programming</div>
+                                <div class="topic-chip"><i class="fa-solid fa-network-wired"></i> Graph Theory (BFS/DFS)</div>
+                                <div class="topic-chip"><i class="fa-solid fa-tree"></i> Binary Trees & BST</div>
+                                <div class="topic-chip"><i class="fa-solid fa-arrows-left-right"></i> Two Pointers & Sliding Window</div>
+                                <div class="topic-chip"><i class="fa-solid fa-magnifying-glass"></i> Binary Search & Divide & Conquer</div>
+                                <div class="topic-chip"><i class="fa-solid fa-layer-group"></i> Stack, Queue & Priority Queue</div>
+                                <div class="topic-chip"><i class="fa-solid fa-cubes"></i> Object-Oriented Design (OOP)</div>
+                                <div class="topic-chip"><i class="fa-solid fa-hashtag"></i> Hash Maps & Prefix Sums</div>
+                            </div>
+                        </div>
+
+                        <div class="coding-quote-card tilt-card">
+                            <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="quote-text">"Clean code, optimal time complexity, and sound system architecture are the hallmarks of great engineering."</p>
+                            <span class="quote-author">— Abdullah Noman</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. CONTACT SECTION -->
+        <section id="contact" class="section contact-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-regular fa-paper-plane"></i> GET IN TOUCH</span>
+                    <h2 class="section-title">Let's Connect & Collaborate</h2>
+                    <p class="section-subtitle">Feel free to drop a message for project discussions, internships, or technical collaborations.</p>
+                </div>
+
+                <div class="contact-layout">
+                    <!-- Contact Information Cards -->
+                    <div class="contact-info-column">
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+                            <div class="info-text">
+                                <span class="info-title">Email Address</span>
+                                <a href="mailto:{{ profile.email|default:'abdullahnoman@example.com' }}"
+                                    class="info-val">{{ profile.email|default:'abdullahnoman@example.com' }}</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div class="info-text">
+                                <span class="info-title">Phone & WhatsApp</span>
+                                <a href="https://wa.me/{{ profile.whatsapp_number|default:'8801700000000' }}"
+                                    target="_blank" class="info-val">{{ profile.phone|default:'+880 1700-000000' }}</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="info-text">
+                                <span class="info-title">Location</span>
+                                <span class="info-val">{{ profile.location|default:'Dhaka, Bangladesh' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="socials-box">
+                            <h4 class="socials-title">Follow & Connect</h4>
+                            <div class="socials-cluster">
+                                <a href="{{ profile.linkedin_url|default:'https://linkedin.com/' }}" target="_blank"
+                                    class="social-chip" title="LinkedIn"><i class="fa-brands fa-linkedin"></i>
+                                    LinkedIn</a>
+                                <a href="{{ profile.github_url|default:'https://github.com/AbdullahNoman-01' }}" target="_blank"
+                                    class="social-chip" title="GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                                <a href="https://wa.me/{{ profile.whatsapp_number|default:'8801700000000' }}"
+                                    target="_blank" class="social-chip" title="WhatsApp"><i
+                                        class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                                <a href="{{ profile.facebook_url|default:'https://facebook.com/' }}" target="_blank"
+                                    class="social-chip" title="Facebook"><i class="fa-brands fa-facebook"></i>
+                                    Facebook</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AJAX Contact Form -->
+                    <div class="contact-form-column">
+                        <form id="contactForm" class="contact-form-card" method="POST"
+                            action="{% url 'contact_submit' %}">
+                            {% csrf_token %}
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contactName">Your Name <span class="required">*</span></label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-regular fa-user"></i>
+                                        <input type="text" id="contactName" name="name" required
+                                            placeholder="e.g. Abdullah Noman" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">Your Email <span class="required">*</span></label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <input type="email" id="contactEmail" name="email" required
+                                            placeholder="you@domain.com" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-regular fa-comment-dots"></i>
+                                    <input type="text" id="contactSubject" name="subject"
+                                        placeholder="Project Inquiry / Job Opportunity" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMessage">Message <span class="required">*</span></label>
+                                <textarea id="contactMessage" name="message" rows="5" required
+                                    placeholder="Write your message here..." class="form-control"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit" id="contactSubmitBtn">
+                                <span class="btn-text">Send Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span class="btn-spinner" style="display:none;"><i
+                                        class="fa-solid fa-circle-notch fa-spin"></i></span>
+                            </button>
+
+                            <div id="formAlert" class="form-feedback-alert" style="display: none;"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Matching Screenshot Design Elements -->
+    <footer class="portfolio-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-avatar-initials">AN</div>
+                    <div class="footer-brand-info">
+                        <h4 class="footer-name">{{ profile.name|default:"Abdullah Noman" }}</h4>
+                        <p class="footer-tagline">Full-Stack Developer & Software Engineer</p>
+                    </div>
+                </div>
+
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="#about">Home</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#skills">Tech Stack</a>
+                    <a href="#projects">Work</a>
+                    <a href="#education">Education</a>
+                    <a href="#leetcode">LeetCode</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+
+                <div class="footer-social-icons">
+                    <a href="{{ profile.github_url|default:'https://github.com/AbdullahNoman-01' }}" target="_blank"
+                        aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="{{ profile.linkedin_url|default:'https://linkedin.com/' }}" target="_blank"
+                        aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:{{ profile.email|default:'abdullahnoman@example.com' }}" aria-label="Email"><i
+                            class="fa-regular fa-envelope"></i></a>
+                    <a href="#topNavbar" class="back-to-top-footer-btn" aria-label="Back to Top"><i
+                            class="fa-solid fa-arrow-up"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright-text">© 2026 {{ profile.name|default:"Abdullah Noman" }}. Built with Django,
+                    Three.js & Modern Web Technologies.</p>
+                <p class="discipline-tag">Computer Science & Engineering</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button -->
+    <button class="floating-back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Resume Quick View Modal -->
+    <div class="modal-backdrop" id="resumeModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i class="fa-regular fa-file-pdf"></i> Resume Preview - {{ profile.name|default:"Abdullah Noman" }}</h3>
+                <button class="modal-close-btn" id="closeResumeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-resume-card">
+                    <div class="modal-profile-header">
+                        <div class="modal-avatar">
+                            {% if profile.avatar %}
+                            <img src="{{ profile.avatar.url }}" alt="{{ profile.name }}">
+                            {% else %}
+                            <img src="{% static 'media/avatar.jpg' %}" alt="Avatar">
+                            {% endif %}
+                        </div>
+                        <div>
+                            <h2>{{ profile.name|default:"Abdullah Noman" }}</h2>
+                            <p class="modal-title-text">{{ profile.title|default:"Full-Stack Web Developer & Software Engineer" }}</p>
+                            <p class="modal-contacts"><i class="fa-solid fa-envelope"></i> {{ profile.email|default:"abdullahnoman@example.com" }} | <i class="fa-solid fa-location-dot"></i> {{ profile.location|default:"Dhaka, Bangladesh" }}</p>
+                        </div>
+                    </div>
+                    <hr class="modal-divider">
+                    <div class="modal-section">
+                        <h4>Academic Background</h4>
+                        <p><strong>Bachelor of Science in Computer Science & Engineering</strong></p>
+                        <p>CGPA: 3.60 / 4.00 (Leading University)</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Technical Skills</h4>
+                        <p><strong>Languages & Frameworks:</strong> Python, Django, DRF, React, JavaScript ES6+, HTML5, CSS3, C/C++</p>
+                        <p><strong>Databases & Tools:</strong> PostgreSQL, MySQL, SQLite, Git, GitHub, Docker, Linux, WebSockets, Three.js</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Featured Projects</h4>
+                        <p>• <strong>Drishti:</strong> Scalable full-stack multi-modal application with Python, Django, and React.</p>
+                        <p>• <strong>VoteChain:</strong> Blockchain-powered tamper-proof election & ballot verification platform.</p>
+                        <p>• <strong>ShopSphere:</strong> Full-stack e-commerce architecture with payment webhooks and live order analytics.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="{% url 'download_resume' %}" class="btn btn-primary">
+                    <i class="fa-solid fa-download"></i> Download Full Resume (PDF)
+                </a>
+                <button class="btn btn-ghost" id="closeResumeModalBtn2">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-notification" id="siteToast">
+        <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="toast-message" id="toastMessage">Notification message</div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="{% static 'js/base.js' %}"></script>
+</body>
+
+</html>
