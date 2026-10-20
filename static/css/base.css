@@ -1047,7 +1047,7 @@ button, input, textarea {
 }
 
 /* --------------------------------------------------------------------------
-   9. TECH STACK Section (Matching Image 2)
+   9. TECH STACK Section (Inverted Tree Funnel & 3D Tornado Vortex matching Image 2)
    -------------------------------------------------------------------------- */
 .tech-stack-section {
     padding: 6rem 0;
@@ -1066,94 +1066,113 @@ button, input, textarea {
 
 .tech-stack-universe {
     position: relative;
+    width: 100%;
     max-width: 1100px;
     margin: 3.5rem auto 0;
-    padding: 3rem 1rem;
-    display: flex;
-    justify-content: center;
-}
-
-.cosmic-sphere-backdrop {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.cosmic-purple-glow {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, rgba(126, 34, 206, 0.18) 45%, transparent 70%);
-    filter: blur(55px);
-}
-
-.wireframe-sphere {
-    position: absolute;
-    inset: 15%;
-    border-radius: 50%;
-    border: 1px dashed rgba(192, 132, 252, 0.35);
-    box-shadow: inset 0 0 45px rgba(168, 85, 247, 0.25);
-    animation: rotateSphere 35s linear infinite;
-}
-
-@keyframes rotateSphere {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-.tech-stack-matrix {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.15rem;
-    max-width: 950px;
-    position: relative;
-    z-index: 2;
-}
-
-.tech-card {
-    width: 92px;
-    height: 92px;
-    background: rgba(13, 17, 26, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
+    padding: 3.5rem 0.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* 3D Tornado Vortex WebGL Canvas Container */
+.tech-tornado-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 980px;
+    height: 740px;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+}
+
+#techTornadoCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.tornado-core-glow {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.45) 0%, rgba(126, 34, 206, 0.22) 42%, transparent 72%);
+    filter: blur(55px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Inverted Tree Funnel Layout (Boro theke Choto) */
+.tech-tree-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.95rem;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.tech-tree-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+/* Individual Tech Card (Matching Screenshot 2) */
+.tech-card {
+    width: 72px;
+    height: 72px;
+    background: rgba(15, 12, 28, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
 }
 
 .tech-card i {
-    font-size: 2.1rem;
-    transition: transform 0.3s ease;
+    font-size: 1.55rem;
+    transition: transform 0.25s ease;
 }
 
 .tech-card span {
     font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-secondary);
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: #cbd5e1;
     text-align: center;
     letter-spacing: 0.2px;
-    transition: color 0.3s ease;
+    white-space: nowrap;
+    max-width: 66px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.25s ease;
 }
 
 .tech-card:hover {
-    transform: translateY(-6px) scale(1.06);
-    background: rgba(22, 27, 40, 0.95);
+    transform: translateY(-5px) scale(1.08);
+    background: rgba(28, 20, 52, 0.9);
     border-color: #c084fc;
-    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.35), 0 0 15px rgba(192, 132, 252, 0.25);
+    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4), 0 0 18px rgba(192, 132, 252, 0.3);
 }
 
 .tech-card:hover i {
@@ -1162,11 +1181,39 @@ button, input, textarea {
 
 .tech-card:hover span {
     color: #ffffff;
+    font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
-   10. My Work Projects Section (Matching Image 3)
+   10. My Work Projects Section (Horizontal Pinned Scroll matching Image 3)
    -------------------------------------------------------------------------- */
+.projects-pinned-section {
+    position: relative;
+    height: 350vh; /* Provides vertical scroll distance to drive horizontal movement */
+    padding: 0;
+}
+
+.projects-sticky-viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5rem 0 2rem;
+    z-index: 10;
+}
+
+.projects-sticky-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+    margin-bottom: 0.5rem;
+}
+
 .my-work-title {
     font-family: var(--font-heading);
     font-size: 3.25rem;
@@ -1175,7 +1222,7 @@ button, input, textarea {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 0;
 }
 
 .purple-dot-accent {
@@ -1187,40 +1234,116 @@ button, input, textarea {
     display: inline-block;
 }
 
-.my-work-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 2rem;
+.horizontal-scroll-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 1.15rem;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #c084fc;
+    font-family: var(--font-mono);
 }
 
-.work-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+.scroll-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a855f7;
+    box-shadow: 0 0 8px #a855f7;
+    animation: livePulse 2s infinite;
+}
+
+/* Horizontal Track Holding Projects Side-by-Side */
+.my-work-track-wrapper {
+    width: 100%;
+    overflow: hidden;
+    padding: 1rem 0;
+    position: relative;
+}
+
+.my-work-horizontal-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 2.5rem;
+    align-items: center;
+    will-change: transform;
+    padding-left: 1rem;
+    padding-right: 5rem;
+    transition: transform 0.06s linear;
+}
+
+/* Individual Horizontal Work Card */
+.work-card-h {
+    flex: 0 0 440px;
+    width: 440px;
+    min-width: 440px;
+    height: 480px;
+    background: rgba(12, 16, 26, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 22px;
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-md);
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
 }
 
-.work-card:hover {
+.work-card-h:hover {
     border-color: #c084fc;
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg), 0 0 30px rgba(168, 85, 247, 0.25);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(168, 85, 247, 0.3), 0 0 25px rgba(192, 132, 252, 0.2);
+}
+
+/* Alternating Vertical Ordering (Matching Image 3) */
+.order-text-top .work-content-box {
+    order: 1;
+}
+
+.order-text-top .work-image-frame {
+    order: 2;
+    margin-top: auto;
+}
+
+.order-image-top .work-image-frame {
+    order: 1;
+    margin-bottom: auto;
+}
+
+.order-image-top .work-content-box {
+    order: 2;
+}
+
+.work-card-divider {
+    width: 1px;
+    height: 400px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.12), transparent);
+    flex-shrink: 0;
+}
+
+.work-content-box {
+    display: flex;
+    flex-direction: column;
 }
 
 .work-card-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
 }
 
 .work-number {
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: 2.75rem;
     font-weight: 800;
     color: var(--text-primary);
     line-height: 1;
@@ -1247,14 +1370,14 @@ button, input, textarea {
 }
 
 .work-specs {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.75rem;
 }
 
 .work-spec-heading {
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-muted);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
 }
 
 .work-tech-text {
@@ -1266,12 +1389,11 @@ button, input, textarea {
 .work-image-frame {
     position: relative;
     width: 100%;
-    height: 200px;
+    height: 190px;
     border-radius: 14px;
     overflow: hidden;
     background: #090c14;
     border: 1px solid var(--border-subtle);
-    margin-top: auto;
 }
 
 .work-img {
@@ -1281,7 +1403,7 @@ button, input, textarea {
     transition: transform 0.6s ease;
 }
 
-.work-card:hover .work-img {
+.work-card-h:hover .work-img {
     transform: scale(1.08);
 }
 
@@ -1298,7 +1420,7 @@ button, input, textarea {
     transition: opacity 0.3s ease;
 }
 
-.work-card:hover .work-overlay {
+.work-card-h:hover .work-overlay {
     opacity: 1;
 }
 
@@ -1324,6 +1446,92 @@ button, input, textarea {
 
 .work-link-btn:hover {
     transform: translateY(-2px);
+}
+
+/* Horizontal Scroll Progress Dock */
+.projects-progress-dock {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 1rem;
+    max-width: 100%;
+}
+
+.progress-track-line {
+    flex: 1;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill-line {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00f2fe, #a855f7);
+    box-shadow: 0 0 10px #a855f7;
+    transition: width 0.08s linear;
+}
+
+.project-counter-badge {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #c084fc;
+}
+
+/* Responsive adjustments for Mobile & Tablet */
+@media (max-width: 992px) {
+    .tech-tree-row {
+        gap: 0.6rem;
+    }
+    .tech-card {
+        width: 60px;
+        height: 62px;
+        border-radius: 12px;
+    }
+    .tech-card i {
+        font-size: 1.35rem;
+    }
+    .tech-card span {
+        font-size: 0.6rem;
+        max-width: 54px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-tree-row {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .tech-card {
+        width: 54px;
+        height: 56px;
+    }
+    .projects-pinned-section {
+        height: auto;
+    }
+    .projects-sticky-viewport {
+        position: relative;
+        height: auto;
+        padding: 3rem 0;
+    }
+    .my-work-horizontal-track {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 1.5rem;
+        padding-right: 2rem;
+    }
+    .work-card-h {
+        scroll-snap-align: center;
+        flex: 0 0 320px;
+        width: 320px;
+        min-width: 320px;
+        height: 460px;
+    }
+    .work-card-divider {
+        display: none;
+    }
 }
 
 /* --------------------------------------------------------------------------

@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initTypewriter();
     initScrollSpy();
     initTiltCards();
+    initTechTornadoCanvas();
+    initHorizontalProjectsScroll();
     initGitHubHeatmap();
     initContactForm();
     initResumeModal();
@@ -500,4 +502,208 @@ function showToast(message) {
     setTimeout(() => {
         toast.classList.remove('show');
     }, 3200);
+}
+
+/* --------------------------------------------------------------------------
+   16. 3D Swirling Tornado / Vortex WebGL Canvas for Tech Stack
+   -------------------------------------------------------------------------- */
+function initTechTornadoCanvas() {
+    const container = document.getElementById('techTornadoContainer');
+    const canvas = document.getElementById('techTornadoCanvas');
+    if (!container || !canvas || typeof THREE === 'undefined') return;
+
+    const width = container.clientWidth || 980;
+    const height = container.clientHeight || 740;
+
+    // Scene, Camera, Renderer
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
+    camera.position.set(0, 1.5, 24);
+
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Lights
+    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+    scene.add(ambient);
+
+    const purpleLight = new THREE.PointLight(0xa855f7, 3.5, 50);
+    purpleLight.position.set(0, 2, 6);
+    scene.add(purpleLight);
+
+    const cyanLight = new THREE.PointLight(0x00f2fe, 2.5, 40);
+    cyanLight.position.set(-6, -2, 5);
+    scene.add(cyanLight);
+
+    // Tornado Vortex Group
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // 1. Outer Swirling Funnel Mesh (Inverted cone / hyperboloid tornado)
+    const funnelGeo = new THREE.CylinderGeometry(15, 1.2, 22, 32, 20, true);
+    const funnelMat = new THREE.MeshBasicMaterial({
+        color: 0x9333ea,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.32
+    });
+    const funnelMesh = new THREE.Mesh(funnelGeo, funnelMat);
+    funnelMesh.rotation.x = Math.PI * 0.40; // Tilted toward viewer so you look down into the vortex mouth
+    group.add(funnelMesh);
+
+    // 2. Inner Counter-Rotating Funnel Mesh
+    const innerGeo = new THREE.CylinderGeometry(11, 0.8, 19, 24, 16, true);
+    const innerMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.22
+    });
+    const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+    innerMesh.rotation.x = Math.PI * 0.40;
+    group.add(innerMesh);
+
+    // 3. Central Translucent Glowing 3D Sphere (matching Image 2)
+    const sphereGeo = new THREE.SphereGeometry(3.6, 32, 32);
+    const sphereMat = new THREE.MeshStandardMaterial({
+        color: 0xa855f7,
+        roughness: 0.25,
+        metalness: 0.7,
+        transparent: true,
+        opacity: 0.42
+    });
+    const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+    sphereMesh.position.set(0, 1.8, 0);
+    group.add(sphereMesh);
+
+    // 4. Wireframe Cage around central sphere
+    const cageGeo = new THREE.IcosahedronGeometry(4.0, 2);
+    const cageMat = new THREE.MeshBasicMaterial({
+        color: 0xc084fc,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.28
+    });
+    const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+    cageMesh.position.copy(sphereMesh.position);
+    group.add(cageMesh);
+
+    // 5. Swirling Cosmic Dust Particles (Tornado Debris)
+    const pCount = 220;
+    const pPositions = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount * 3; i += 3) {
+        const radius = 2 + Math.random() * 12;
+        const angle = Math.random() * Math.PI * 2;
+        pPositions[i] = Math.cos(angle) * radius;
+        pPositions[i + 1] = (Math.random() - 0.5) * 18;
+        pPositions[i + 2] = Math.sin(angle) * radius;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    const pMat = new THREE.PointsMaterial({
+        color: 0xec4899,
+        size: 0.12,
+        transparent: true,
+        opacity: 0.7
+    });
+    const particleCloud = new THREE.Points(pGeo, pMat);
+    particleCloud.rotation.x = Math.PI * 0.40;
+    group.add(particleCloud);
+
+    // Mouse Interaction
+    let mouseX = 0;
+    let mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    // Resize Handler
+    window.addEventListener('resize', () => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+    });
+
+    // Animation Loop
+    let clock = new THREE.Clock();
+    function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        // Continuous tornado rotation & swirl
+        funnelMesh.rotation.y += 0.012;
+        innerMesh.rotation.y -= 0.018;
+        particleCloud.rotation.y += 0.015;
+
+        cageMesh.rotation.y -= 0.008;
+        cageMesh.rotation.x += 0.005;
+
+        // Subtle floating bob
+        sphereMesh.position.y = 1.8 + Math.sin(elapsed * 1.5) * 0.25;
+        cageMesh.position.y = sphereMesh.position.y;
+
+        // Interactive mouse tilt
+        group.rotation.y = mouseX * 0.2;
+        group.rotation.x = -mouseY * 0.15;
+
+        renderer.render(scene, camera);
+    }
+    animate();
+}
+
+/* --------------------------------------------------------------------------
+   17. Pinned Horizontal Scroll for My Work Section
+   -------------------------------------------------------------------------- */
+function initHorizontalProjectsScroll() {
+    const section = document.getElementById('projects');
+    const track = document.getElementById('myWorkTrack');
+    const progressLine = document.getElementById('projectsProgressLine');
+    const counterBadge = document.getElementById('currentProjectNumber');
+    if (!section || !track) return;
+
+    function handleScroll() {
+        // Only run pinned scroll on desktop / tablet
+        if (window.innerWidth < 768) {
+            track.style.transform = 'none';
+            if (progressLine) progressLine.style.width = '100%';
+            return;
+        }
+
+        const rect = section.getBoundingClientRect();
+        const totalDistance = section.offsetHeight - window.innerHeight;
+        if (totalDistance <= 0) return;
+
+        // scrolled: 0 when top enters viewport, increases as user scrolls down
+        const scrolled = -rect.top;
+        let progress = scrolled / totalDistance;
+        progress = Math.max(0, Math.min(1, progress));
+
+        // Calculate maximum horizontal travel
+        const trackScrollWidth = track.scrollWidth;
+        const visibleContainerWidth = track.parentElement ? track.parentElement.clientWidth : window.innerWidth;
+        const maxTranslate = Math.max(0, trackScrollWidth - visibleContainerWidth + 80);
+
+        const currentTranslate = progress * maxTranslate;
+        track.style.transform = `translateX(-${currentTranslate}px)`;
+
+        // Update progress bar
+        if (progressLine) {
+            progressLine.style.width = `${Math.round(progress * 100)}%`;
+        }
+
+        // Update project number index (01, 02, 03, 04)
+        if (counterBadge) {
+            const index = Math.min(4, Math.max(1, Math.floor(progress * 4) + 1));
+            counterBadge.textContent = `0${index}`;
+        }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    handleScroll();
 }
