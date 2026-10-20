@@ -64,20 +64,65 @@ def contact_submit(request):
     })
 
 
+from django.views.decorators.clickjacking import xframe_options_exempt, xframe_options_sameorigin
+
+
 def download_resume(request):
     profile = Profile.objects.first()
+    file_obj = None
+    filename = 'Md_Abdul_Al_Noman_Resume.pdf'
+
     if profile and profile.resume_file:
         try:
-            return FileResponse(profile.resume_file.open('rb'), as_attachment=True, filename=os.path.basename(profile.resume_file.name))
+            file_obj = profile.resume_file.open('rb')
+            filename = os.path.basename(profile.resume_file.name)
+            if not filename.lower().endswith('.pdf'):
+                filename = 'Md_Abdul_Al_Noman_Resume.pdf'
         except Exception:
-            pass
+            file_obj = None
 
-    # Fallback to static media resume
-    static_resume = settings.BASE_DIR / 'static' / 'media' / 'Abdullah_Noman_Resume.pdf'
-    if not os.path.exists(static_resume):
-        static_resume = settings.BASE_DIR / 'static' / 'media' / 'resume.pdf'
+    if not file_obj:
+        static_resume = settings.BASE_DIR / 'static' / 'media' / 'Abdullah_Noman_Resume.pdf'
+        if not os.path.exists(static_resume):
+            static_resume = settings.BASE_DIR / 'static' / 'media' / 'resume.pdf'
+        if os.path.exists(static_resume):
+            file_obj = open(static_resume, 'rb')
+            filename = 'Md_Abdul_Al_Noman_Resume.pdf'
 
-    if os.path.exists(static_resume):
-        return FileResponse(open(static_resume, 'rb'), as_attachment=True, filename='Abdullah_Noman_Resume.pdf')
+    if file_obj:
+        response = FileResponse(file_obj, as_attachment=True, filename=filename)
+        return response
 
     raise Http404("Resume file not found.")
+
+
+@xframe_options_exempt
+def view_resume(request):
+    profile = Profile.objects.first()
+    file_obj = None
+    filename = 'Md_Abdul_Al_Noman_Resume.pdf'
+
+    if profile and profile.resume_file:
+        try:
+            file_obj = profile.resume_file.open('rb')
+            filename = os.path.basename(profile.resume_file.name)
+        except Exception:
+            file_obj = None
+
+    if not file_obj:
+        static_resume = settings.BASE_DIR / 'static' / 'media' / 'Abdullah_Noman_Resume.pdf'
+        if not os.path.exists(static_resume):
+            static_resume = settings.BASE_DIR / 'static' / 'media' / 'resume.pdf'
+        if os.path.exists(static_resume):
+            file_obj = open(static_resume, 'rb')
+            filename = 'Md_Abdul_Al_Noman_Resume.pdf'
+
+    if file_obj:
+        response = FileResponse(file_obj, content_type='application/pdf')
+        response['Content-Disposition'] = f'inline; filename="{filename}"'
+        response['X-Frame-Options'] = 'SAMEORIGIN'
+        return response
+
+    raise Http404("Resume file not found.")
+
+

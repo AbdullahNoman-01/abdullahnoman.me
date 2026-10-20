@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initTypewriter();
     initScrollSpy();
     initTiltCards();
+    initCareerTimelineScroll();
     initTechTornadoCanvas();
     initHorizontalProjectsScroll();
     initGitHubHeatmap();
@@ -396,6 +397,12 @@ function initResumeModal() {
     const openBtn = document.getElementById('btnOpenResumeModal');
     const closeBtn1 = document.getElementById('closeResumeModalBtn');
     const closeBtn2 = document.getElementById('closeResumeModalBtn2');
+    const tabDigital = document.getElementById('tabDigitalResume');
+    const tabPdf = document.getElementById('tabPdfResume');
+    const panelDigital = document.getElementById('resumeDigitalPanel');
+    const panelPdf = document.getElementById('resumePdfPanel');
+    const btnPrintDoc = document.getElementById('btnPrintResumeDoc');
+    const btnPrintFooter = document.getElementById('btnPrintResumeFooter');
 
     if (!modal) return;
 
@@ -412,6 +419,49 @@ function initResumeModal() {
     if (openBtn) openBtn.addEventListener('click', openModal);
     if (closeBtn1) closeBtn1.addEventListener('click', closeModal);
     if (closeBtn2) closeBtn2.addEventListener('click', closeModal);
+
+    // Tab switching: Digital CV vs PDF Viewer
+    if (tabDigital && tabPdf && panelDigital && panelPdf) {
+        tabDigital.addEventListener('click', () => {
+            tabDigital.classList.add('active');
+            tabDigital.setAttribute('aria-selected', 'true');
+            tabPdf.classList.remove('active');
+            tabPdf.setAttribute('aria-selected', 'false');
+            panelDigital.classList.add('active');
+            panelPdf.classList.remove('active');
+        });
+
+        tabPdf.addEventListener('click', () => {
+            tabPdf.classList.add('active');
+            tabPdf.setAttribute('aria-selected', 'true');
+            tabDigital.classList.remove('active');
+            tabDigital.setAttribute('aria-selected', 'false');
+            panelPdf.classList.add('active');
+            panelDigital.classList.remove('active');
+
+            // Force refresh/load of PDF iframe so browsers don't hold empty view
+            const iframe = panelPdf.querySelector('iframe');
+            if (iframe) {
+                const src = iframe.getAttribute('data-src') || iframe.getAttribute('src');
+                if (src && (!iframe.src || iframe.src === 'about:blank' || !iframe.dataset.loaded)) {
+                    iframe.src = src;
+                    iframe.dataset.loaded = 'true';
+                }
+            }
+        });
+    }
+
+    // Print Handler
+    function handlePrint() {
+        // Switch to digital tab if in PDF view before printing
+        if (tabDigital && !tabDigital.classList.contains('active')) {
+            tabDigital.click();
+        }
+        window.print();
+    }
+
+    if (btnPrintDoc) btnPrintDoc.addEventListener('click', handlePrint);
+    if (btnPrintFooter) btnPrintFooter.addEventListener('click', handlePrint);
 
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
@@ -706,4 +756,38 @@ function initHorizontalProjectsScroll() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
+}
+
+/* --------------------------------------------------------------------------
+   18. Dynamic Traveling Glowing Bead on Career Timeline
+   -------------------------------------------------------------------------- */
+function initCareerTimelineScroll() {
+    const timeline = document.getElementById('careerTimelineLine');
+    const node = document.getElementById('careerGlowingNode');
+    const progressLine = document.getElementById('careerLineProgress');
+    if (!timeline || !node) return;
+
+    function onScroll() {
+        const rect = timeline.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        // Start scrolling the bead when the top of the timeline reaches 55% from the top of viewport
+        const triggerPoint = windowHeight * 0.55;
+        const totalDistance = rect.height;
+
+        // Current scroll amount relative to the trigger point
+        const currentScrolled = triggerPoint - rect.top;
+        let progress = currentScrolled / totalDistance;
+        progress = Math.max(0, Math.min(1, progress));
+
+        const percent = (progress * 100).toFixed(2);
+        node.style.top = `${percent}%`;
+        if (progressLine) {
+            progressLine.style.height = `${percent}%`;
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
 }
